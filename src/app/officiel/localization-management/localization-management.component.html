@@ -1,0 +1,167 @@
+<div class="sz-page" *ngIf="user">
+  <div
+    *ngIf="msg"
+    class="sz-banner"
+    [class.sz-banner--ok]="msgType === 'ok'"
+    [class.sz-banner--err]="msgType === 'err'"
+    role="status"
+  >
+    {{ msg }}
+  </div>
+
+  <section class="sz-root" *ngIf="canManage">
+    <div class="sz-hero">
+      <div class="sz-hero-text">
+        <p class="sz-kicker">Localization</p>
+        <h1 class="sz-title">Safe zones</h1>
+        <p class="sz-lead">
+          Define a circular safe area for each patient. Staff, caregivers, and volunteers with linked patients can manage zones here.
+        </p>
+      </div>
+      <div class="sz-hero-badge" aria-hidden="true">
+        <span class="sz-hero-icon">◎</span>
+      </div>
+    </div>
+
+    <div class="sz-layout">
+      <aside class="sz-panel sz-panel--list">
+        <div class="sz-panel-head">
+          <h2 class="sz-panel-title">Your zones</h2>
+          <label class="sz-sr-only" for="sz-filter-patient">Filter by patient</label>
+          <select
+            id="sz-filter-patient"
+            class="sz-select"
+            [(ngModel)]="selectedPatientFilter"
+            (ngModelChange)="applyFilter()"
+          >
+            <option [ngValue]="'ALL'">All patients</option>
+            <option *ngFor="let p of patients" [ngValue]="p.userId">
+              {{ p.firstName }} {{ p.lastName }}
+            </option>
+          </select>
+        </div>
+
+        <div class="sz-list-wrap" *ngIf="!loading; else szLoading">
+          <ul class="sz-list" *ngIf="filteredZones.length; else szEmpty">
+            <li class="sz-card" *ngFor="let z of filteredZones">
+              <div class="sz-card-body">
+                <h3 class="sz-card-name">{{ z.name }}</h3>
+                <p class="sz-card-meta">{{ getPatientLabel(z.patientId) }}</p>
+                <dl class="sz-dl">
+                  <div>
+                    <dt>Radius</dt>
+                    <dd>{{ z.radius }} m</dd>
+                  </div>
+                  <div>
+                    <dt>Center</dt>
+                    <dd>{{ formatCoord(z.centerLatitude) }}, {{ formatCoord(z.centerLongitude) }}</dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="sz-card-actions">
+                <button type="button" class="sz-btn sz-btn--ghost" (click)="openZoneOnOsm(z)">Open map</button>
+                <button type="button" class="sz-btn sz-btn--ghost" (click)="editZone(z)">Edit</button>
+                <button type="button" class="sz-btn sz-btn--danger" (click)="deleteZone(z)">Delete</button>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="sz-panel sz-panel--form">
+        <h2 class="sz-panel-title">{{ editing ? 'Edit safe zone' : 'New safe zone' }}</h2>
+        <p class="sz-form-hint">
+          Choose a patient, name the zone, then adjust the pin and radius on the map. The map loads automatically when you open this page.
+        </p>
+
+        <div class="sz-field">
+          <label class="sz-label" for="sz-patient">Assigned patient</label>
+          <select
+            id="sz-patient"
+            class="sz-input"
+            [(ngModel)]="form.patientId"
+            (ngModelChange)="onFormFieldChange()"
+            [attr.aria-invalid]="fieldErrors.patient ? true : null"
+          >
+            <option *ngIf="!patients.length" [ngValue]="0" disabled>No patients available</option>
+            <option *ngFor="let p of patients" [ngValue]="p.userId">
+              {{ p.firstName }} {{ p.lastName }} (ID {{ p.userId }})
+            </option>
+          </select>
+          <p *ngIf="fieldErrors.patient" class="sz-field-error" role="alert">{{ fieldErrors.patient }}</p>
+        </div>
+
+        <div class="sz-field">
+          <label class="sz-label" for="sz-name">Zone name</label>
+          <input
+            id="sz-name"
+            type="text"
+            class="sz-input"
+            [(ngModel)]="form.name"
+            (ngModelChange)="onFormFieldChange()"
+            placeholder="e.g. Home, Day center"
+            autocomplete="off"
+            [attr.aria-invalid]="fieldErrors.name ? true : null"
+          />
+          <p *ngIf="fieldErrors.name" class="sz-field-error" role="alert">{{ fieldErrors.name }}</p>
+        </div>
+
+        <div class="sz-map-block">
+          <div class="sz-map-head">
+            <span class="sz-map-label">Area on map</span>
+            <span class="sz-map-coords">
+              {{ formatCoord(form.centerLatitude) }}, {{ formatCoord(form.centerLongitude) }}
+            </span>
+          </div>
+          <p *ngIf="fieldErrors.location" class="sz-field-error sz-field-error--map" role="alert">
+            {{ fieldErrors.location }}
+          </p>
+
+          <div class="sz-map-lazy" *ngIf="!mapVisible">
+            <p class="sz-map-lazy-text">The map is hidden to save resources. Load it to place or move the zone.</p>
+            <button type="button" class="sz-btn sz-btn--primary" (click)="revealMap()">Load map</button>
+          </div>
+
+          <div class="sz-map-host" *ngIf="mapVisible">
+            <app-safe-zone-osm-map
+              [centerLatitude]="form.centerLatitude"
+              [centerLongitude]="form.centerLongitude"
+              [radius]="form.radius"
+              (centerChange)="onMapCenter($event)"
+              (radiusChange)="onMapRadiusMeters($event)"
+            />
+          </div>
+        </div>
+
+        <div class="sz-form-actions">
+          <button type="button" class="sz-btn sz-btn--primary" (click)="saveZone()">
+            {{ editing ? 'Save changes' : 'Create zone' }}
+          </button>
+          <button type="button" class="sz-btn sz-btn--ghost" (click)="resetForm()">Reset form</button>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <section *ngIf="!canManage" class="sz-denied">
+    <h2 class="sz-title">Access denied</h2>
+    <p>
+      Safe zone management is only available to clinical staff (admin, doctor), caregivers, and volunteers. If you believe this is a mistake, sign in with an authorized account.
+    </p>
+  </section>
+</div>
+
+<ng-template #szLoading>
+  <div class="sz-skeleton" aria-busy="true">
+    <div class="sz-skel-line"></div>
+    <div class="sz-skel-line sz-skel-line--mid"></div>
+    <div class="sz-skel-line sz-skel-line--short"></div>
+  </div>
+</ng-template>
+
+<ng-template #szEmpty>
+  <div class="sz-empty">
+    <p class="sz-empty-title">No zones yet</p>
+    <p class="sz-empty-text">Create your first safe zone using the form on the right.</p>
+  </div>
+</ng-template>

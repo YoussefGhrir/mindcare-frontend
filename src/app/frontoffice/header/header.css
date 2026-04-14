@@ -1,0 +1,178 @@
+/* MindCare front header — light theme; complements assets/frontoffice/css/main.css */
+
+.header.alzcare-header {
+  --background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid color-mix(in srgb, var(--default-color, #363f40), transparent 92%);
+}
+
+.scrolled .header.alzcare-header {
+  --background-color: #ffffff;
+}
+
+.header .logo .navbar-logo-3d {
+  max-height: none;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.header .logo .sitename {
+  font-family: var(--heading-font, "Ubuntu", sans-serif);
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+/* Activités — wider panel, rounded, clear hierarchy */
+@media (min-width: 1200px) {
+  .navmenu .dropdown ul.alzcare-activites-submenu {
+    min-width: 280px;
+    padding: 8px 0;
+    left: 0;
+    border-radius: 12px;
+    border: 1px solid color-mix(in srgb, var(--default-color, #363f40), transparent 90%);
+    box-shadow:
+      0 10px 40px rgba(15, 23, 42, 0.08),
+      0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+
+  .navmenu .dropdown ul.alzcare-activites-submenu li {
+    min-width: 0;
+  }
+
+  .navmenu .dropdown ul.alzcare-activites-submenu a {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 11px 18px;
+    font-weight: 500;
+  }
+
+  .navmenu .dropdown ul.alzcare-activites-submenu a .alzcare-nav-ico {
+    font-size: 1.2rem;
+    line-height: 1;
+    color: color-mix(in srgb, var(--accent-color, #099aa7), #6366f1 35%);
+    flex-shrink: 0;
+    margin-left: 0 !important;
+  }
+
+  .navmenu .dropdown ul.alzcare-activites-submenu a:hover .alzcare-nav-ico,
+  .navmenu .dropdown ul.alzcare-activites-submenu a.active .alzcare-nav-ico {
+    color: var(--accent-color, #099aa7);
+  }
+
+  .navmenu .dropdown ul.alzcare-activites-submenu a.active {
+    background: color-mix(in srgb, var(--accent-color, #099aa7), transparent 92%);
+    color: var(--heading-color, #1f2f31);
+  }
+}
+
+@media (max-width: 1199px) {
+  .navmenu .dropdown ul.alzcare-activites-submenu {
+    margin-left: 12px;
+    margin-right: 12px;
+    border-radius: 10px;
+    border: 1px solid color-mix(in srgb, var(--default-color, #363f40), transparent 88%);
+  }
+
+  .navmenu .dropdown ul.alzcare-activites-submenu a .alzcare-nav-ico {
+    font-size: 1.15rem;
+    color: var(--accent-color, #099aa7);
+    background: none !important;
+    width: auto !important;
+    height: auto !important;
+    border-radius: 0 !important;
+  }
+}
+
+/* Bloc utilisateur : avatar, nom, actions — espacement cohérent */
+.alzcare-user-cluster {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-left: 0.25rem;
+}
+
+/* Avatar profil */
+.alzcare-profile-btn {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #6366f1 0%, #7c3aed 45%, #a78bfa 100%);
+  color: #fff !important;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.95),
+    0 3px 12px rgba(99, 102, 241, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.alzcare-profile-btn:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.95),
+    0 6px 18px rgba(124, 58, 237, 0.35);
+  color: #fff !important;
+}
+
+.alzcare-profile-initials {
+  line-height: 1;
+}
+
+.alzcare-user-name {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #334155;
+  letter-spacing: -0.02em;
+  max-width: 11rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.25;
+}
+
+.alzcare-btn-admin {
+  flex-shrink: 0;
+}
+
+/* Déconnexion — neutre, pas rouge */
+.alzcare-btn-logout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.95rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #475569;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.625rem;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  flex-shrink: 0;
+}
+
+.alzcare-btn-logout:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+.alzcare-btn-logout:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+}
+
+.alzcare-btn-logout i {
+  font-size: 1.05rem;
+  opacity: 0.88;
+}

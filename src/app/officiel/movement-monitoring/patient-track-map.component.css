@@ -1,0 +1,137 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.track-map-wrap {
+  position: relative;
+  width: 100%;
+  min-height: min(42dvh, 420px);
+}
+
+.track-map-wrap.patient-mode {
+  min-height: min(40dvh, 400px);
+}
+
+.map-container {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  width: 100%;
+  height: clamp(220px, 42dvh, 520px);
+  min-height: 220px;
+  border-radius: 1rem;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: linear-gradient(145deg, #e8eef5 0%, #f1f5f9 100%);
+  box-shadow:
+    0 4px 6px -1px rgba(15, 23, 42, 0.06),
+    0 12px 24px -4px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+
+.patient-mode .map-container {
+  height: clamp(200px, 38dvh, 480px);
+  min-height: 200px;
+  border-radius: 1.15rem;
+}
+
+.map-hint {
+  margin: 0.65rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: #64748b;
+}
+
+.patient-hint {
+  margin-top: 0.75rem;
+  color: #475569;
+  font-weight: 500;
+}
+
+:host ::ng-deep .leaflet-container {
+  font-family: inherit;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 200px;
+  border-radius: inherit;
+  background: #dfe7f0;
+}
+
+:host ::ng-deep .leaflet-tile-container img {
+  max-width: none !important;
+}
+
+:host ::ng-deep .staff-join-marker {
+  background: transparent !important;
+  border: none !important;
+}
+
+.staff-join-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ea580c;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.45);
+}
+
+/* Phones: shorter map so the rest of the page fits */
+@media (max-width: 639px) {
+  .track-map-wrap,
+  .track-map-wrap.patient-mode {
+    min-height: unset;
+  }
+
+  .map-container {
+    height: min(38dvh, 320px);
+    min-height: 200px;
+  }
+
+  .patient-mode .map-container {
+    height: min(36dvh, 300px);
+    min-height: 190px;
+  }
+}
+
+/* Large desktop: staff map capped; patient map uses more viewport (wide PC screens) */
+@media (min-width: 1200px) {
+  .track-map-wrap.patient-mode {
+    min-height: min(50dvh, 560px);
+  }
+
+  .map-container {
+    height: clamp(280px, 36dvh, 520px);
+  }
+
+  .patient-mode .map-container {
+    height: clamp(280px, 52dvh, 640px);
+    min-height: 280px;
+  }
+}
+
+/* Staff (caregiver / volunteer / doctor): use most of the screen height for the map */
+.track-map-wrap.staff-map-wide {
+  min-height: min(52dvh, 720px);
+}
+
+.track-map-wrap.staff-map-wide .map-container {
+  height: clamp(320px, min(58dvh, calc(100dvh - 22rem)), 820px);
+  min-height: 300px;
+}
+
+@media (min-width: 900px) {
+  .track-map-wrap.staff-map-wide {
+    min-height: min(56dvh, 780px);
+  }
+
+  .track-map-wrap.staff-map-wide .map-container {
+    height: clamp(380px, min(62dvh, calc(100dvh - 18rem)), 880px);
+    min-height: 360px;
+  }
+}
+
+@media (min-width: 1400px) {
+  .track-map-wrap.staff-map-wide .map-container {
+    height: clamp(420px, min(65dvh, calc(100dvh - 16rem)), 920px);
+  }
+}

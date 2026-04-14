@@ -1,0 +1,77 @@
+<header id="header" class="header alzcare-header d-flex align-items-center fixed-top">
+  <div class="container position-relative d-flex align-items-center justify-content-between flex-wrap gap-2">
+
+    <a routerLink="/" class="logo d-flex align-items-center gap-2 me-auto me-xl-0 text-decoration-none">
+      <img src="assets/branding/alzcare-logo-3d.png" alt="MindCare" class="navbar-logo-3d" width="44" height="44" />
+      <span class="sitename mb-0 text-dark">Mind<span class="text-primary">Care</span></span>
+    </a>
+
+    <nav id="navmenu" class="navmenu">
+      <ul>
+        <li>
+          <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+        </li>
+        <li>
+          <a routerLink="/forum" routerLinkActive="active">Forum</a>
+        </li>
+        <li [class.active]="isActivitiesNavActive">
+          <a [routerLink]="activitiesNavLink">Activities</a>
+        </li>
+        <li *ngIf="authService.isLoggedIn() && showMovementLink">
+          <a routerLink="/patient-movement" routerLinkActive="active">Movement</a>
+        </li>
+        <li *ngIf="authService.isLoggedIn() && showSafeZonesLink">
+          <a routerLink="/safe-zones" routerLinkActive="active">Safe zones</a>
+        </li>
+        <!-- Single link (patient, guest, doctor, etc.) — no submenu -->
+        <li *ngIf="!authService.isLoggedIn() || !isCaregiverVolunteerIncidentsMenu">
+          <a routerLink="/incidents/history" routerLinkActive="active">Incidents</a>
+        </li>
+        <!-- Caregiver & volunteer: Report + My reports submenu -->
+        <li *ngIf="authService.isLoggedIn() && isCaregiverVolunteerIncidentsMenu" class="dropdown" [class.active]="isIncidentsDropdownActive">
+          <a href="#"><span>Incidents</span> <i class="ri-arrow-down-s-line toggle-dropdown"></i></a>
+          <ul>
+            <li>
+              <a routerLink="/incidents/report"><i class="ri-error-warning-line me-2"></i>Report</a>
+            </li>
+            <li>
+              <a routerLink="/incidents/history"><i class="ri-draft-line me-2"></i>My reports</a>
+            </li>
+          </ul>
+        </li>
+        <li *ngIf="authService.isLoggedIn()">
+          <a routerLink="/profile" routerLinkActive="active">Profile</a>
+        </li>
+      </ul>
+      <i class="mobile-nav-toggle d-xl-none ri-menu-line"></i>
+    </nav>
+
+    <div class="d-flex align-items-center gap-2 flex-shrink-0">
+      <ng-container *ngIf="!authService.isLoggedIn()">
+        <a class="btn btn-outline-secondary btn-sm" routerLink="/login-cover">Log in</a>
+        <a class="btn btn-primary btn-sm" routerLink="/register-cover">Sign up</a>
+      </ng-container>
+
+      <div *ngIf="authService.isLoggedIn()" class="alzcare-user-cluster">
+        <a routerLink="/profile"
+           class="alzcare-profile-btn d-inline-flex align-items-center justify-content-center text-decoration-none"
+           title="Profile"
+           [attr.aria-label]="'Open profile'">
+          <span class="alzcare-profile-initials">{{ profileInitials }}</span>
+        </a>
+        <span class="alzcare-user-name d-none d-lg-inline">{{ authService.getDisplayName() }}</span>
+        <a
+          *ngIf="authService.hasStaffDashboardAccess()"
+          class="btn btn-outline-primary btn-sm alzcare-btn-admin"
+          routerLink="/admin"
+          >Staff</a
+        >
+        <button type="button" class="alzcare-btn-logout" (click)="logout()" title="Log out" aria-label="Log out">
+          <i class="ri-logout-box-r-line" aria-hidden="true"></i>
+          <span class="d-none d-sm-inline">Log out</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</header>

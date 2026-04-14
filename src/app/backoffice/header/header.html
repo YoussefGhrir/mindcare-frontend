@@ -1,0 +1,89 @@
+<!-- begin::NexLink Page Header -->
+<header class="app-header">
+  <div class="app-header-inner">
+    <!-- User Menu -->
+    <div class="app-header-end">
+
+      <!-- Notification Bell -->
+      <div class="notif-dropdown-wrapper position-relative me-2">
+        <button type="button"
+                class="btn btn-icon btn-action-gray rounded-circle waves-effect waves-light position-relative"
+                (click)="toggleDropdown()">
+          <i class="fi fi-rr-bell text-xl"></i>
+        </button>
+
+        <!-- Dropdown -->
+        <div *ngIf="showDropdown"
+             class="dropdown-menu show p-0 shadow"
+             style="min-width:320px;right:0;left:auto;top:calc(100% + 8px);position:absolute;z-index:1050">
+
+          <!-- Header -->
+          <div class="px-3 py-2 border-bottom d-flex justify-content-between align-items-center">
+            <h6 class="mb-0 fw-semibold">
+              Notifications
+              <span *ngIf="unreadCount > 0" class="badge rounded-pill bg-primary ms-1" style="font-size:10px">
+                {{ unreadCount }}
+              </span>
+            </h6>
+            <button *ngIf="unreadCount > 0"
+                    class="btn btn-link btn-sm p-0 text-muted text-decoration-none"
+                    (click)="markAllRead()">
+              Mark all read
+            </button>
+          </div>
+
+          <!-- Notification list -->
+          <div style="max-height:320px;overflow-y:auto">
+            <div *ngIf="notifications.length === 0" class="text-center text-muted py-4 small">
+              <i class="ri-notification-off-line fs-2 d-block mb-1"></i>
+              No notifications
+            </div>
+            <div *ngFor="let n of notifications"
+                 class="d-flex align-items-start gap-2 px-3 py-2 border-bottom cursor-pointer"
+                 [class.bg-primary-subtle]="!n.read"
+                 (click)="markRead(n)"
+                 style="cursor:pointer">
+              <div class="flex-shrink-0 mt-1">
+                <i [class]="getTypeIcon(n.type)" style="font-size:18px"></i>
+              </div>
+              <div class="flex-grow-1 min-width-0">
+                <p class="mb-0 small" [class.fw-semibold]="!n.read">{{ n.message }}</p>
+                <span class="text-muted" style="font-size:10px">
+                  {{ n.createdAt | date:'dd MMM, HH:mm' }}
+                  <span class="ms-2 badge bg-secondary bg-opacity-25 text-secondary" style="font-size:9px">
+                    {{ n.type }}
+                  </span>
+                </span>
+              </div>
+              <div *ngIf="!n.read" class="flex-shrink-0 mt-2">
+                <span class="rounded-circle bg-primary d-inline-block" style="width:7px;height:7px"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer -->
+          <div class="px-3 py-2 border-top text-center">
+            <small class="text-muted">{{ notifications.length }} recent notifications</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- User info + logout -->
+      <div class="px-lg-4 px-2 ps-0 d-flex align-items-center">
+        <div class="mindcare-header-user d-flex align-items-center py-2">
+          <div class="user-initials" aria-hidden="true">{{ userInitials }}</div>
+          <div class="mindcare-header-user-text">
+            <div class="mindcare-header-display-name">{{ authService.getDisplayName() }}</div>
+            <small class="mindcare-header-role">{{ authService.getRole() }}</small>
+          </div>
+          <button type="button" class="mindcare-btn-logout" (click)="logout()">
+            <i class="fi fi-rr-sign-out" aria-hidden="true"></i>
+            <span>Log out</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</header>
+<!-- end::NexLink Page Header -->
